@@ -1,0 +1,10 @@
+[
+{"id":1,"name":"Toyota Fortuner","type":"SUV","fuel":"Diesel","year":2023,"price":4200000,"rent":6500,"km":18000,"color":"#e8e8ec","mode":"both"},
+{"id":2,"name":"Hyundai Creta","type":"SUV","fuel":"Petrol","year":2024,"price":1650000,"rent":3200,"km":6000,"color":"#2b3a67","mode":"both"},
+{"id":3,"name":"Honda City","type":"Sedan","fuel":"Petrol","year":2022,"price":1150000,"rent":2600,"km":24000,"color":"#8d1f2b","mode":"both"},
+{"id":4,"name":"Maruti Swift","type":"Hatchback","fuel":"Petrol","year":2023,"price":720000,"rent":1800,"km":12000,"color":"#c9a227","mode":"both"},
+{"id":5,"name":"Toyota Innova Crysta","type":"MPV","fuel":"Diesel","year":2022,"price":2350000,"rent":4200,"km":31000,"color":"#555b66","mode":"rent"},
+{"id":6,"name":"Tata Nexon EV","type":"SUV","fuel":"Electric","year":2024,"price":1450000,"rent":3000,"km":4000,"color":"#1f7a6e","mode":"buy"},
+{"id":7,"name":"BMW 3 Series","type":"Sedan","fuel":"Petrol","year":2021,"price":3900000,"rent":7500,"km":28000,"color":"#111318","mode":"both"},
+{"id":8,"name":"Mahindra Thar","type":"SUV","fuel":"Diesel","year":2023,"price":1850000,"rent":4000,"km":15000,"color":"#b5472a","mode":"both"}
+]
