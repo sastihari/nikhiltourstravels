@@ -492,6 +492,106 @@ img,video,svg{max-width:100%}
  .fab{gap:10px!important}
  .fab a,.fab a.f-call,.fab a.f-wa{width:42px!important;height:42px!important}
 }
+
+/* ================================================================
+   HEADER + MOBILE SYSTEM (final authority; overrides earlier patches)
+   ================================================================ */
+/* language menu: never hidden by any "nav ul" rule */
+html body nav .lg ul.lgm:not([hidden]){display:flex!important;flex-direction:column;gap:2px}
+html body nav .lg ul.lgm[hidden]{display:none!important}
+.cn-i{display:none;width:20px;height:20px;flex:none}
+html body nav .nr{align-items:center}
+html body nav a.cn{white-space:nowrap!important;max-width:none!important;line-height:1.2!important;text-align:center;justify-content:center}
+
+/* tablets & small laptops: links hidden, everything on one line */
+@media(max-width:1099px){
+ html body nav ul.nl{display:none!important}
+}
+@media(min-width:641px) and (max-width:1099px){
+ html body nav{padding:8px 8px 8px 16px!important;min-height:0}
+ html body nav a.cn{height:44px;padding:0 20px!important;font-size:14px!important}
+ html body nav .lgb{height:44px}
+ html body nav .btn.tgl{width:44px;height:44px;padding:0!important}
+}
+
+/* phones: compact 60px pill, icon buttons, same in every language */
+@media(max-width:640px){
+ html body nav{top:max(8px,env(safe-area-inset-top));width:calc(100% - 16px)!important;padding:6px 6px 6px 10px!important;gap:8px}
+ html body nav .logo{gap:8px;min-width:0;flex:1 1 auto}
+ html body nav .logo .lm{width:38px;height:38px}
+ html body nav .logo .l1{font-size:15px;letter-spacing:.12em}
+ html body nav .logo .l2{font-size:9px!important;letter-spacing:.1em!important;white-space:nowrap;margin-top:2px;word-spacing:.25em}
+ html body nav .logo .l2 i{display:none}
+ html body nav .nr{gap:6px!important;flex:none}
+ html body nav .lgb{width:42px;height:42px;padding:0!important;justify-content:center;border-radius:50%}
+ html body nav .lgb .lg-n,html body nav .lgb .lg-c{display:none!important}
+ html body nav .lg-i{width:30px;height:30px;font-size:16px}
+ html body nav .btn.tgl{width:42px;height:42px;padding:0!important;justify-content:center}
+ html body nav a.cn{width:42px;height:42px;padding:0!important;border-radius:50%;font-size:0!important}
+ html body nav a.cn .cn-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ html body nav a.cn .cn-i{display:block;width:20px;height:20px;color:#111}
+ html body nav .lgm{right:0;min-width:200px;max-width:calc(100vw - 24px)}
+ .hero{padding-top:92px!important}
+
+ /* floating social stack: all four, compact */
+ .fab{right:max(10px,env(safe-area-inset-right))!important;bottom:max(14px,env(safe-area-inset-bottom))!important;gap:12px!important}
+ .fab a.f-ig,.fab a.f-yt{display:grid!important}
+ .fab a,.fab a.f-ig,.fab a.f-yt,.fab a.f-wa,.fab a.f-call{width:44px!important;height:44px!important}
+ .fab a .ic,.fab a.f-ig .ic,.fab a.f-yt .ic{width:21px!important;height:21px!important}
+ .fab a:before{display:none}
+
+ /* scroll cue collides with hero buttons on phones */
+ .scue{display:none!important}
+
+ /* hero */
+ .hero h1{font-size:clamp(34px,10.5vw,44px)!important;line-height:1.08}
+ .hero p{font-size:16px;line-height:1.6}
+ .cta{flex-direction:column;align-items:stretch;gap:10px;margin:22px 0 30px}
+ .cta .btn{justify-content:center;min-height:50px}
+ .stats{gap:16px 26px}
+
+ /* buttons: tidy height, centred, balanced wrapping */
+ .btn{line-height:1.3;text-wrap:balance}
+ .tour .btn,.panel .btn.p,form .btn.p{min-height:50px;padding:12px 18px;font-size:15px}
+ h2{line-height:1.2}
+ .mom .btn,#momBtn{width:100%!important;max-width:none!important;justify-self:stretch!important;justify-content:center;min-height:50px;padding:12px 14px}
+ html:not([lang=en]) #momBtn{font-size:14px!important}
+ .mom{padding-left:20px!important;padding-right:20px!important}
+}
+
+/* non-English scripts on phones: scale headings to the script */
+@media(max-width:640px){
+ html:not([lang=en]) .hero h1{font-size:clamp(28px,8.4vw,36px)!important;line-height:1.3}
+ html:not([lang=en]) h2{font-size:clamp(22px,6.6vw,28px)!important;line-height:1.35}
+ html:not([lang=en]) .hero p{font-size:15px;line-height:1.75}
+ html:not([lang=en]) .btn{font-size:14px}
+ html:not([lang=en]) .tour h3,html:not([lang=en]) .tour h4{font-size:19px;line-height:1.4}
+ html:not([lang=en]) .box .big{font-size:clamp(28px,9vw,38px)!important;line-height:1.25;overflow-wrap:anywhere}
+ html:not([lang=en]) .stats b,html:not([lang=en]) .stats strong{font-size:30px}
+ html:not([lang=en]) .ptag,html:not([lang=en]) .tag{font-size:12.5px}
+}
+@media(max-width:340px){
+ html body nav .logo .l2{display:none}
+ html body nav .logo .l1{font-size:14px}
+}
+
+/* phones: remove desktop alignment spacers, tidy non-English blocks */
+@media(max-width:860px){
+ html .feat h3,html:not([lang=en]) .feat h3{min-height:0!important}
+ .feat ul{min-height:0}
+}
+@media(max-width:640px){
+ .tp-h{font-size:clamp(22px,6.6vw,27px)!important;line-height:1.25}
+ html:not([lang=en]) .tp-h{font-size:clamp(18px,5vw,21px)!important;line-height:1.5!important}
+ html:not([lang=en]) .tpromo p{font-size:14.5px;line-height:1.65}
+ html:not([lang=en]) .bento .box{grid-column:1/-1!important}
+ html:not([lang=en]) .box .big{font-size:clamp(26px,8vw,32px)!important}
+ html:not([lang=en]) .box h3{font-size:18px;line-height:1.45}
+ html:not([lang=en]) .qt{font-size:16px;line-height:1.65}
+ html:not([lang=en]) .mom h4{font-size:21px!important;line-height:1.4}
+}
+
+@media(min-width:641px){html body nav a.cn{height:44px!important;padding-top:0!important;padding-bottom:0!important;display:inline-flex;align-items:center}}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -500,8 +600,8 @@ img,video,svg{max-width:100%}
 <symbol id="i-call" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
 <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></symbol></defs></svg>
 <nav><a class="logo" href="#top" aria-label="Nikhil Tours & Travels"><img class="lm" src="logo/badge-192.png?v=3" width="46" height="46" alt=""><span class="lt"><span class="l1">NIKHIL</span><span class="l2">TOURS &amp; TRAVELS <i>THENI</i></span></span></a>
-<ul><li><a href="#tours">Tours</a></li><li><a href="#places">Places</a></li><li><a href="#plan">Trip</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#dealer">Sell</a></li><li><a href="#contact">Contact</a></li></ul>
-<div style="display:flex;gap:8px"><button class="btn tgl" id="theme" aria-label="Switch to dark mode" title="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn p" href="tel:+917305931307">Call Now</a></div></nav>
+<ul class="nl"><li><a href="#tours">Tours</a></li><li><a href="#places">Places</a></li><li><a href="#plan">Trip</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#dealer">Sell</a></li><li><a href="#contact">Contact</a></li></ul>
+<div class="nr" style="display:flex;gap:8px"><button class="btn tgl" id="theme" aria-label="Switch to dark mode" title="Switch theme"><svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="btn p cn" href="tel:+917305931307" aria-label="Call Now"><svg class="cn-i" aria-hidden="true"><use href="#i-call"/></svg><span class="cn-t">Call Now</span></a></div></nav>
 
 <header class="hero" id="top"><div class="wrap">
 <span class="tag">● Theni · Madurai · Kodaikanal · Kerala · Bengaluru · Mysuru · Puducherry · Goa · Tirupati · North India</span>
@@ -589,7 +689,7 @@ img,video,svg{max-width:100%}
 <div class="two"><form id="cForm"><input id="cName" placeholder="Your name" required><input id="cPh" placeholder="Phone" required><textarea id="cMsg" rows="3" placeholder="How can we help?"></textarea><button class="btn p" type="submit">Send Enquiry</button></form>
 <div class="panel" style="place-items:center;text-align:center;min-height:260px"><div><h3>📍 Find us</h3><p style="color:var(--mu)">Theni, Tamil Nadu – 625531<br>Owner: Jeeva<br>24/7 service available</p><div class="cbtns"><a class="btn p" href="tel:+917305931307"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>+91 73059 31307</a><a class="btn p" href="tel:+919790172969"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg>+91 97901 72969</a><a class="btn wa" href="https://wa.me/917305931307" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a><a class="btn ig" href="https://www.instagram.com/nikhil_tours_travels_/" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a><a class="btn yt" href="https://www.youtube.com/@Nikhil_Tours_Travels" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-yt"/></svg>YouTube</a></div></div></div></div></div></section>
 
-<footer><div class="wrap"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span>© <span id="yr"></span> Nikhil Tours & Travels, Theni, Tamil Nadu.</span><span class="ftag">TOURS &amp; TRAVELS, CARS BUYING &amp; SELLING</span></div><div class="soc"><span>Follow us</span><a href="https://www.instagram.com/nikhil_tours_travels_/" target="_blank" rel="noopener" aria-label="Instagram: nikhil_tours_travels_"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><b>@nikhil_tours_travels_</b></a><a href="https://www.youtube.com/@Nikhil_Tours_Travels" target="_blank" rel="noopener" aria-label="YouTube: Nikhil Tours Travels"><svg class="ic" aria-hidden="true"><use href="#i-yt"/></svg><b>YouTube</b></a><a href="https://wa.me/917305931307" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><b>WhatsApp</b></a><a href="tel:+917305931307" aria-label="Call"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><b>+91 73059 31307</b></a><a href="tel:+919790172969" aria-label="Call second number"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><b>+91 97901 72969</b></a></div>
+<footer><div class="wrap"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px"><span>© <span id="yr"></span> Nikhil Tours & Travels, Theni, Tamil Nadu.</span><span class="ftag">TOURS &amp; TRAVELS, CARS BUYING &amp; SELLING</span></div><div class="soc"><span>Follow us</span><a href="https://www.instagram.com/nikhil_tours_travels_/" target="_blank" rel="noopener" aria-label="Instagram: nikhil_tours_travels_"><svg class="ic" aria-hidden="true"><use href="#i-ig"/></svg><b translate="no">@nikhil_tours_travels_</b></a><a href="https://www.youtube.com/@Nikhil_Tours_Travels" target="_blank" rel="noopener" aria-label="YouTube: Nikhil Tours Travels"><svg class="ic" aria-hidden="true"><use href="#i-yt"/></svg><b>YouTube</b></a><a href="https://wa.me/917305931307" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><b>WhatsApp</b></a><a href="tel:+917305931307" aria-label="Call"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><b>+91 73059 31307</b></a><a href="tel:+919790172969" aria-label="Call second number"><svg class="ic" aria-hidden="true"><use href="#i-call"/></svg><b>+91 97901 72969</b></a></div>
 <div class="udy"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6z"/></svg><span><b>Udyam Registered</b> · Government of India (MSME)<small>Registration No. <strong>UDYAM-TN-23-0079533</strong> · <a href="https://udyamregistration.gov.in/Udyam_Verify.aspx" target="_blank" rel="noopener">Verify ↗</a></small></span></div><p class="fine">Photo credits: Wikimedia Commons contributors (CC BY / BY-SA / CC0).</p><div class="dev"><span>Designed &amp; developed by</span><a class="dv" href="https://arisesaga.com" target="_blank" rel="noopener" aria-label="LUCIFER — Arise Saga (opens arisesaga.com)" title="Visit arisesaga.com"><img src="images/arisesaga.png" alt="" width="22" height="22" loading="lazy"><b>LUCIFER</b></a><a class="dv2" href="https://www.fiverr.com/sastihari" target="_blank" rel="noopener" aria-label="Hire LUCIFER on Fiverr">Hire on Fiverr ↗</a></div></div></footer>
 
 <div class="sprog" id="sprog" aria-hidden="true"><i></i></div><a class="scue" id="scue" href="#tours" aria-label="Scroll down to explore more"><span class="mouse" aria-hidden="true"><i></i></span><span class="tx"><span class="lg2">Scroll to explore more</span><span class="sh2">Scroll to explore</span></span><span class="chev" aria-hidden="true"><b></b><b></b></span></a>

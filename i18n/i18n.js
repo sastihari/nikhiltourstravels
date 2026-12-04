@@ -155,7 +155,7 @@
       if (done) done();
     }
     if (loaded[code]) return go();
-    fetch('i18n/' + code + '.json?v=4').then(function (r) { return r.json(); }).then(function (j) { loaded[code] = j; go(); })
+    fetch('i18n/' + code + '.json?v=5').then(function (r) { return r.json(); }).then(function (j) { loaded[code] = j; go(); })
       .catch(function () { /* stay on current language */ });
   }
   /* ---------- language dropdown ---------- */
