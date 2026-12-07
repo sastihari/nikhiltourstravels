@@ -10,7 +10,7 @@
     { c: 'te', icon: 'అ', name: 'తెలుగు', tag: 'te' },
     { c: 'hi', icon: 'अ', name: 'हिन्दी', tag: 'hi' }
   ];
-  var DNT = { 'NIKHIL': 1, 'TOURS & TRAVELS': 1, 'THENI': 1, 'LUCIFER': 1, 'UDYAM-TN-23-0079533': 1, 'NIKHIL TOURS & TRAVELS – THENI': 1, 'Nikhil Tours & Travels': 1, 'WhatsApp': 1, 'Instagram': 1, 'YouTube': 1, 'Jeeva': 1, 'A': 1 };
+  var DNT = { 'NIKHIL': 1, 'TOURS & TRAVELS': 1, 'THENI': 1, 'LUCIFER': 1, 'UDYAM-TN-23-0051387': 1, 'NIKHIL TOURS & TRAVELS – THENI': 1, 'Nikhil Tours & Travels': 1, 'WhatsApp': 1, 'Instagram': 1, 'YouTube': 1, 'Jeeva': 1, 'A': 1 };
   var DNT_SEL = '.logo,[translate="no"],.dev .dv b,.udy strong,#plc,.av,.cnt';
   var ATTRS = ['placeholder', 'aria-label', 'title', 'alt', 'label'];
   var XPAT = [
